@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d93832">
+    <meta name="description" content="安全とマナーを大切にする鉄道撮影スポット共有SNS、RailSafeのMVPです。">
+    <title>RailSafe — 安全に、気持ちよく撮ろう。</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" data-page="home" aria-label="RailSafe ホーム">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Rail<span class="brand-safe">Safe</span></span>
+      </a>
+      <span class="topbar-note"><span class="live-dot"></span> 安全を、みんなで。</span>
+      <a class="topbar-cta" href="#post" data-page="post">＋ 投稿する</a>
+    </header>
+
+    <main>
+      <section class="page active" id="page-home" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> FOR THE LOVE OF RAILWAYS</p>
+            <h1 id="home-title">好きな景色を、<br>ずっと好きでいるために。</h1>
+            <p class="hero-description">安全に撮れる場所と、そこにある小さな気づかい。<br>鉄道を愛するみんなで、気持ちのいい撮影体験を。</p>
+            <div class="hero-actions">
+              <button class="button button-dark" data-page="browse">撮影地を見てみる <span aria-hidden="true">→</span></button>
+              <button class="button button-light" data-page="post">撮影地をシェア <span aria-hidden="true">＋</span></button>
+            </div>
+            <div class="community-proof">
+              <span class="proof-avatars" aria-hidden="true"><i>🚃</i><i>📷</i><i>🚉</i></span>
+              <span>安全への気づきを、<strong>みんなで共有。</strong></span>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="夕暮れの線路と列車のイラスト">
+            <div class="art-sun"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div>
+            <div class="art-label"><span>今日も、安全第一で。</span><span class="art-label-icon">✳</span></div>
+            <svg class="train-art" viewBox="0 0 640 360" role="img" aria-label="夕暮れの線路を走る列車">
+              <path d="M0 245 165 195 640 227v133H0Z" fill="#c75341"/>
+              <path d="M0 288 196 226l444 28v106H0Z" fill="#a83c34"/>
+              <path d="m0 328 236-95m21 127 176-117m50 117 157-103" fill="none" stroke="#f4d296" stroke-width="8" opacity=".8"/>
+              <path d="M93 296 235 241m5 119 171-116m85 116 132-90" fill="none" stroke="#482f32" stroke-width="5"/>
+              <path d="M124 170h270c42 0 66 23 72 61l7 47H105l6-77c1-18 3-31 13-31Z" fill="#f8f2e7"/>
+              <path d="M124 170h270c42 0 66 23 72 61l1 7H110l4-50c1-9 4-15 10-18Z" fill="#373a3d"/>
+              <path d="M146 182h64v42h-70Zm76 0h64v42h-64Zm76 0h64v42h-64Zm76 0h12c13 0 22 9 26 22l4 20h-42Z" fill="#91b9bd"/>
+              <path d="M105 278h368l4 25H99Z" fill="#d93a33"/>
+              <path d="M126 303h330l-18 18H145Z" fill="#424247"/>
+              <circle cx="181" cy="320" r="13" fill="#242528"/><circle cx="406" cy="320" r="13" fill="#242528"/>
+              <path d="M52 275V89m0 41h27M495 277V114m0 31h31" fill="none" stroke="#494244" stroke-width="8" stroke-linecap="round"/>
+              <path d="m24 91 28-36 28 36M467 115l28-38 28 38" fill="none" stroke="#494244" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M0 250h640" stroke="#f5d894" stroke-width="3" opacity=".65"/>
+            </svg>
+            <div class="art-stamp">RAIL<br>SAFE</div>
+            <div class="art-caption"><span class="caption-dot"></span> 景色も、マナーも、大切に。</div>
+          </div>
+        </div>
+
+        <div class="home-content">
+          <div class="section-heading">
+            <div><p class="section-kicker">A BETTER WAY TO SHOOT</p><h2>RailSafeでできること</h2></div>
+            <button class="text-link" data-page="browse">撮影地を探す <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card"><span class="feature-icon red-icon">◎</span><p class="feature-number">01 / DISCOVER</p><h3>安心できる場所を知る</h3><p>公式・管理者の案内や、現地の状況を確認しながら撮影地を探せます。</p></article>
+            <article class="feature-card"><span class="feature-icon yellow-icon">✳</span><p class="feature-number">02 / SHARE</p><h3>気づかいも一緒にシェア</h3><p>撮影地の評価と、訪れる人への配慮事項を投稿できます。</p></article>
+            <article class="feature-card"><span class="feature-icon dark-icon">♡</span><p class="feature-number">03 / CONNECT</p><h3>いい取り組みに反応する</h3><p>役立つ情報に「ありがとう」を届けて、安全な撮影文化を育てます。</p></article>
+          </div>
+          <aside class="safety-strip"><span class="safety-symbol">!</span><p><strong>RailSafeは安全を保証するサービスではありません。</strong> 現地の掲示・施設管理者や鉄道事業者の最新案内を必ず確認し、指示に従ってください。</p><button class="text-link" data-page="browse">ガイドを見る →</button></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-browse" aria-labelledby="browse-title" hidden>
+        <div class="page-heading">
+          <p class="section-kicker">COMMUNITY SPOTS</p>
+          <h1 id="browse-title">撮影地を見つける<span class="heading-period">.</span></h1>
+          <p>撮影地の情報と、みんなの気づかいをチェック。</p>
+        </div>
+        <div class="browse-layout">
+          <div class="spot-column">
+            <div class="browse-tools">
+              <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">撮影地を検索</span><input id="spot-search" type="search" placeholder="駅名・エリアで検索" autocomplete="off"></label>
+              <div class="filters" role="group" aria-label="撮影地の絞り込み">
+                <button class="filter-chip selected" data-filter="all">すべて <span id="spot-count">3</span></button>
+                <button class="filter-chip" data-filter="確認済み">案内確認済み</button>
+                <button class="filter-chip" data-filter="屋外">屋外</button>
+              </div>
+            </div>
+            <div id="spot-list" class="spot-list" aria-live="polite"></div>
+          </div>
+          <aside class="guide-card">
+            <div class="guide-card-top"><span class="guide-icon">✳</span><span class="guide-tag">RAILSAFE GUIDE</span></div>
+            <h2>撮る前に、<br>確認しよう。</h2>
+            <ul class="guide-list">
+              <li><span>01</span>施設・鉄道事業者の最新案内を確認</li>
+              <li><span>02</span>立入禁止区域や線路際に近づかない</li>
+              <li><span>03</span>通行や利用の妨げにならない</li>
+              <li><span>04</span>三脚・フラッシュ等は現地ルールに従う</li>
+            </ul>
+            <p class="guide-footnote">安全ルールは場所や状況によって異なります。必ず現地の指示を優先してください。</p>
+            <button class="button button-dark guide-button" data-page="post">撮影地を投稿する <span>→</span></button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-post" aria-labelledby="post-title" hidden>
+        <div class="page-heading post-heading">
+          <p class="section-kicker">SHARE A GOOD SPOT</p>
+          <h1 id="post-title">気づきをシェアしよう<span class="heading-period">.</span></h1>
+          <p>撮影地の情報と、みんなが安心して楽しむための配慮事項を。</p>
+        </div>
+        <div class="post-layout">
+          <form id="spot-form" class="post-form">
+            <div class="form-step"><span>01</span><div><h2>撮影地の基本情報</h2><p>個人宅など、公開に適さない場所は投稿しないでください。</p></div></div>
+            <label class="field-label" for="spot-name">撮影地・エリア名 <span>必須</span></label>
+            <input class="form-input" id="spot-name" name="name" maxlength="60" placeholder="例：○○駅 公開エリア" required>
+            <div class="field-row">
+              <div><label class="field-label" for="spot-area">都道府県・エリア <span>必須</span></label><input class="form-input" id="spot-area" name="area" maxlength="40" placeholder="例：東京都" required></div>
+              <div><label class="field-label" for="spot-type">撮影環境</label><select class="form-input" id="spot-type" name="type"><option value="屋外">屋外</option><option value="駅周辺">駅周辺</option><option value="施設内">施設内</option><option value="その他">その他</option></select></div>
+            </div>
+            <div class="form-step form-step-spaced"><span>02</span><div><h2>評価と配慮事項</h2><p>訪れる人に役立つ、具体的な情報をお願いします。</p></div></div>
+            <label class="field-label">撮影のしやすさ <span>必須</span></label>
+            <div class="rating-picker" role="radiogroup" aria-label="撮影のしやすさ">
+              <label><input type="radio" name="rating" value="5" checked><span>★★★★★</span><small>とても良い</small></label>
+              <label><input type="radio" name="rating" value="4"><span>★★★★☆</span><small>良い</small></label>
+              <label><input type="radio" name="rating" value="3"><span>★★★☆☆</span><small>ふつう</small></label>
+              <label><input type="radio" name="rating" value="2"><span>★★☆☆☆</span><small>注意が必要</small></label>
+              <label><input type="radio" name="rating" value="1"><span>★☆☆☆☆</span><small>おすすめしない</small></label>
+            </div>
+            <label class="field-label" for="spot-notes">配慮事項・現地の様子 <span>必須</span></label>
+            <textarea class="form-input form-textarea" id="spot-notes" name="notes" rows="4" maxlength="400" placeholder="例：歩道をふさがないように。訪問前に施設の撮影案内を確認してください。" required></textarea>
+            <label class="field-label" for="spot-source">公式案内・確認先 <span class="optional">任意</span></label>
+            <input class="form-input" id="spot-source" name="source" type="url" placeholder="https://...">
+            <label class="consent"><input type="checkbox" name="confirm" required><span>現地の最新ルールを確認し、安全を保証する表現や危険な撮影を促す情報を投稿しません。</span></label>
+            <button class="button button-red submit-button" type="submit">投稿をシェアする <span aria-hidden="true">→</span></button>
+            <p class="form-footnote">MVPデモでは投稿内容はこの画面を開いている間のみ表示されます。</p>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+          <aside class="post-aside">
+            <div class="post-aside-art"><span>✳</span><div>撮影を楽しむことと、<br>安全を守ること。<br><strong>どちらも大切に。</strong></div></div>
+            <h3>投稿のガイドライン</h3>
+            <ul><li>鉄道事業者・施設管理者の案内を尊重</li><li>線路内・立入禁止場所への侵入を助長しない</li><li>他の利用者や地域の方への配慮を忘れない</li><li>情報の正確さと更新日に気を配る</li></ul>
+            <p>危険な場所やルール違反を促す投稿は掲載しないでください。掲載情報は投稿者の共有内容であり、RailSafeによる安全認証ではありません。</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand footer-brand" href="#home" data-page="home"><span class="brand-mark">R</span><span>Rail<span class="brand-safe">Safe</span></span></a><span>安全を、みんなで。 <span class="footer-dot">✳</span></span><span class="footer-copy">© RailSafe — 撮影時は現地の案内を最優先に。</span></footer>
+    <nav class="mobile-nav" aria-label="メインナビゲーション">
+      <button class="nav-item active" data-page="home"><span>⌂</span>スタート</button>
+      <button class="nav-item" data-page="browse"><span>⌕</span>閲覧</button>
+      <button class="nav-item" data-page="post"><span>＋</span>投稿</button>
+    </nav>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
