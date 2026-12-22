@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -19,7 +20,7 @@
         <span>Rail<span class="brand-safe">Safe</span></span>
       </a>
       <span class="topbar-note"><span class="live-dot"></span> 安全を、みんなで。</span>
-      <a class="topbar-cta" href="#post" data-page="post">＋ 投稿する</a>
+      <button class="topbar-cta" type="button" data-account-open>アカウント作成</button>
     </header>
 
     <main>
@@ -157,6 +158,26 @@
       <button class="nav-item" data-page="browse"><span>⌕</span>閲覧</button>
       <button class="nav-item" data-page="post"><span>＋</span>投稿</button>
     </nav>
+    <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+      <button class="dialog-close" type="button" data-account-close aria-label="閉じる">×</button>
+      <div class="account-mark" aria-hidden="true">R</div>
+      <p class="section-kicker">JOIN THE COMMUNITY</p>
+      <h2 id="account-title">RailSafeをはじめよう</h2>
+      <p class="account-intro">ニックネームを登録して、コミュニティに参加しましょう。</p>
+      <form id="account-form">
+        <label class="field-label" for="account-nickname">ニックネーム <span>必須</span></label>
+        <input class="form-input" id="account-nickname" name="nickname" maxlength="24" autocomplete="nickname" placeholder="例：レール好き" required>
+        <label class="consent account-consent"><input type="checkbox" name="account-confirm" required><span>これはデモ用プロフィールであり、実際のログイン機能ではないことを確認しました。</span></label>
+        <button class="button button-red submit-button" type="submit">デモアカウントを作成</button>
+        <p class="account-notice">プロフィールはこのブラウザー内に保存されます。パスワードやメールアドレスは収集しません。実運用にはサーバー側の認証機能が必要です。</p>
+        <p id="account-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <div id="account-profile" class="account-profile" hidden>
+        <p class="account-profile-name"></p>
+        <p class="account-notice">このブラウザーに保存されたデモプロフィールです。別の端末からは利用できません。</p>
+        <button class="button button-light submit-button" type="button" data-account-delete>プロフィールを削除</button>
+      </div>
+    </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

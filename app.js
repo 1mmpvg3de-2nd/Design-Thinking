@@ -1,3 +1,33 @@
+const supabaseClient = supabase.createClient(
+  "https://dxtowxlzfbkdtbpvazqg.supabase.co",
+  "sb_publishable_as0-X1rrXZfXaNM3QZljpQ_noJmr56K"
+);
+
+// Supabase接続テスト
+async function testSupabaseConnection() {
+  try {
+    const response = await fetch(
+      "https://dxtowxlzfbkdtbpvazqg.supabase.co/rest/v1/",
+      {
+        headers: {
+          apikey: "sb_publishable_as0-X1rrXZfXaNM3QZljpQ_noJmr56K",
+          Accept: "application/openapi+json"
+        }
+      }
+    );
+
+    if (response.ok) {
+      console.log("Supabaseへの接続成功！");
+    } else {
+      console.error("接続エラー:", response.status);
+    }
+  } catch (error) {
+    console.error("通信エラー:", error);
+  }
+}
+
+testSupabaseConnection();
+
 const initialSpots = [
   {
     id: "sample-1",
@@ -47,6 +77,8 @@ const initialSpots = [
 let spots = [...initialSpots];
 const reacted = new Set();
 let activeFilter = "all";
+const accountStorageKey = "railsafe-demo-profile";
+let profile = null;
 
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;",
@@ -116,7 +148,52 @@ function notify(message) {
   notify.timeout = window.setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
+function updateAccountDialog() {
+  const form = document.querySelector("#account-form");
+  const profilePanel = document.querySelector("#account-profile");
+  const accountButton = document.querySelector("[data-account-open]");
+  form.hidden = Boolean(profile);
+  profilePanel.hidden = !profile;
+  accountButton.textContent = profile ? `こんにちは、${profile.nickname}` : "アカウント作成";
+  if (profile) {
+    profilePanel.querySelector(".account-profile-name").textContent = `${profile.nickname} さん`;
+  }
+}
+
+try {
+  const savedProfile = localStorage.getItem(accountStorageKey);
+  if (savedProfile) {
+    const parsedProfile = JSON.parse(savedProfile);
+    if (typeof parsedProfile.nickname === "string" && parsedProfile.nickname.trim()) {
+      profile = { nickname: parsedProfile.nickname.trim() };
+    }
+  }
+} catch {
+  document.querySelector("#account-message").textContent = "保存済みプロフィールを読み込めませんでした。ブラウザーの保存設定をご確認ください。";
+}
+updateAccountDialog();
+
 document.addEventListener("click", (event) => {
+  if (event.target.closest("[data-account-open]")) {
+    document.querySelector("#account-dialog").showModal();
+    return;
+  }
+  if (event.target.closest("[data-account-close]")) {
+    document.querySelector("#account-dialog").close();
+    return;
+  }
+  if (event.target.closest("[data-account-delete]")) {
+    try {
+      localStorage.removeItem(accountStorageKey);
+      profile = null;
+      updateAccountDialog();
+      document.querySelector("#account-message").textContent = "";
+      notify("デモプロフィールを削除しました");
+    } catch {
+      document.querySelector("#account-message").textContent = "プロフィールを削除できませんでした。ブラウザーの保存設定をご確認ください。";
+    }
+    return;
+  }
   const pageControl = event.target.closest("[data-page]");
   if (pageControl) {
     event.preventDefault();
@@ -142,6 +219,23 @@ document.addEventListener("click", (event) => {
       spot.reactions += 1;
     }
     renderSpots();
+  }
+});
+
+document.querySelector("#account-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const nickname = String(new FormData(form).get("nickname")).trim();
+  if (!nickname) return;
+  try {
+    localStorage.setItem(accountStorageKey, JSON.stringify({ nickname }));
+    profile = { nickname };
+    updateAccountDialog();
+    document.querySelector("#account-message").textContent = "";
+    notify(`ようこそ、${nickname} さん`);
+  } catch {
+    document.querySelector("#account-message").textContent = "プロフィールを保存できませんでした。ブラウザーの保存設定をご確認ください。";
   }
 });
 
